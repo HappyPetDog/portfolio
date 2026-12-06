@@ -1,59 +1,84 @@
-# Portfolio
+# Yuki — Personal Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.6.
+A single-page portfolio built with Angular 19, SCSS, and Supabase Storage.
+The design direction is a **traditional long-scrolling portfolio** split into
+seven full-width sections: alternating pastel sage/periwinkle/lavender washes,
+rounded cards, soft illustrations, generous spacing, and purple as the
+interactive accent. Cards and grids are used inside sections, but the page
+itself stays a continuous vertical scroll rather than a bento or slide deck.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- **Angular 19** — standalone components, signals, `afterNextRender`
+- **SCSS** — design tokens, shared mixins, component-scoped styles
+- **Supabase Storage** — public portfolio images and the resume, via
+  `@supabase/supabase-js`
+- **Vercel** — static deployment target
 
-```bash
-ng serve
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── core/
+│   │   ├── models/portfolio.models.ts
+│   │   └── services/
+│   │       ├── asset.service.ts      # Supabase Storage URLs + caching + fallback
+│   │       └── theme.service.ts      # light/dark mode
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── navbar/
+│   │   │   ├── section-heading/
+│   │   │   ├── icon/
+│   │   │   ├── asset-image/
+│   │   │   └── social-links/
+│   │   └── directives/reveal.directive.ts
+│   ├── features/
+│   │   ├── home/
+│   │   ├── about/
+│   │   ├── skills-experience/
+│   │   ├── projects/
+│   │   ├── purpose-service/
+│   │   ├── hobbies/
+│   │   └── contact/
+│   ├── data/portfolio.data.ts
+│   ├── app.component.*
+│   └── app.config.ts
+├── assets/
+│   ├── documents/resume-placeholder.pdf
+│   └── images/...
+├── environments/
+│   ├── environment.ts
+│   └── runtime-environment.js
+└── styles/
+    ├── _tokens.scss
+    ├── _mixins.scss
+    └── _base.scss
+
+supabase/
+└── storage-policies.sql   # public-read-only bucket policies
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Content is separated from presentation. Update projects, skills, experience,
+hobbies, YFC responsibilities, navigation, and links in
+`src/app/data/portfolio.data.ts`.
 
-## Code scaffolding
+## Run locally
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requirements: Node.js 20.11+ or 22.14+ and npm.
 
 ```bash
-ng generate --help
+npm install
+cp .env.example .env      # optional until Supabase is configured
+npm start                 # runs inject-env, then ng serve
 ```
 
-## Building
+Open <http://localhost:4200>. Without Supabase credentials the site renders
+with the local fallback images and the resume placeholder.
 
-To build the project run:
+Other commands:
 
 ```bash
-ng build
+npm run build             # writes runtime env, then a production build
+npm test                  # Karma/Jasmine unit tests
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
