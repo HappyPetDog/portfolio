@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Twilight lavender mountain landscape placeholder">
+  <defs>
+    <linearGradient id="sky-three" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#CFCDE9" />
+      <stop offset=".6" stop-color="#DDD9EE" />
+      <stop offset="1" stop-color="#F0E9E2" />
+    </linearGradient>
+    <linearGradient id="far-three" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#B7B2D8" />
+      <stop offset="1" stop-color="#9999C4" />
+    </linearGradient>
+    <linearGradient id="mid-three" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7F7FAE" />
+      <stop offset="1" stop-color="#666A99" />
+    </linearGradient>
+    <linearGradient id="front-three" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#555B84" />
+      <stop offset="1" stop-color="#414668" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky-three)" />
+  <circle cx="170" cy="120" r="48" fill="#FAF9F5" opacity=".75" />
+  <g fill="#FAF9F5" opacity=".8">
+    <circle cx="284" cy="84" r="3" />
+    <circle cx="356" cy="132" r="2.2" />
+    <circle cx="472" cy="76" r="2.6" />
+    <circle cx="626" cy="116" r="2" />
+    <circle cx="690" cy="186" r="2.6" />
+  </g>
+  <g fill="#FAF9F5" opacity=".35">
+    <ellipse cx="530" cy="212" rx="70" ry="15" />
+    <ellipse cx="584" cy="200" rx="40" ry="12" />
+  </g>
+
+  <path d="M0 330 110 220l92 86 108-118 112 120 92-66 136 106 78-44 72 38v158H0Z" fill="url(#far-three)" />
+  <path d="M0 392 142 300l98 68 106-74 122 92 110-56 122 82 100-42v130H0Z" fill="url(#mid-three)" />
+  <path d="M0 440 162 352l110 56 92-40 132 66 122-50 82 32 100-16v100H0Z" fill="url(#front-three)" />
+  <path d="M0 470c140-22 280-20 420 6s244 22 380-8v32H0Z" fill="#343954" opacity=".65" />
+
+  <g fill="#333850" opacity=".55">
+    <path d="M576 336c0-28 22-50 50-50s50 22 50 50v48h-20v-44c0-17-13-30-30-30s-30 13-30 30v44h-20Z" />
+    <path d="M619 322h14v62h-14Z" />
+    <path d="M610 334h32v10h-32Z" />
+  </g>
+  <path d="m664 62 2.6 5.8 6.4.8-4.7 4.5 1.1 6.3-5.4-3-5.6 3 1.1-6.3-4.7-4.5 6.5-.8Z" fill="#FAF9F5" opacity=".7" />
+</svg>

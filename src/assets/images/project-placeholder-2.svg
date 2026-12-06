@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Warm sunset mountain landscape placeholder">
+  <defs>
+    <linearGradient id="sky-two" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#F4E4D8" />
+      <stop offset=".55" stop-color="#EADCE8" />
+      <stop offset="1" stop-color="#D9DFF2" />
+    </linearGradient>
+    <linearGradient id="far-two" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#D5C3DE" />
+      <stop offset="1" stop-color="#B9B5DA" />
+    </linearGradient>
+    <linearGradient id="mid-two" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9F9FCB" />
+      <stop offset="1" stop-color="#8188BB" />
+    </linearGradient>
+    <linearGradient id="front-two" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#6D76A5" />
+      <stop offset="1" stop-color="#565F8B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky-two)" />
+  <circle cx="582" cy="148" r="64" fill="#D99A91" opacity=".7" />
+  <circle cx="582" cy="148" r="96" fill="#D99A91" opacity=".12" />
+  <g fill="#FAF9F5" opacity=".45">
+    <ellipse cx="236" cy="96" rx="86" ry="18" />
+    <ellipse cx="300" cy="86" rx="48" ry="14" />
+    <ellipse cx="638" cy="252" rx="66" ry="14" />
+  </g>
+
+  <path d="M0 316 96 232l96 70 120-108 100 104 104-68 140 112 84-50 60 34v174H0Z" fill="url(#far-two)" />
+  <path d="M0 386 132 292l92 66 116-82 122 96 110-58 128 84 100-46v148H0Z" fill="url(#mid-two)" />
+  <path d="M0 438 158 348l110 62 106-46 124 68 118-52 84 34 100-20v106H0Z" fill="url(#front-two)" />
+  <path d="M0 468c126-26 252-24 378 6s286 24 422-8v34H0Z" fill="#454C74" opacity=".6" />
+
+  <g fill="#434A70" opacity=".62">
+    <path d="M632 300h10v-16h38v16h10v86h-10v-30h-38v30h-10Zm34-8h-24v56h24Z" />
+    <path d="M618 284h72v7h-72Z" />
+  </g>
+  <path d="m184 64 2.4 5.4 5.9.7-4.3 4.2 1 5.8-5-2.7-5.1 2.7 1-5.8-4.3-4.2 6-.7Z" fill="#A78BC4" opacity=".6" />
+</svg>

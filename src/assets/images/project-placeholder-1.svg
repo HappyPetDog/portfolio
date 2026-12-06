@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Layered blue mountain landscape placeholder">
+  <defs>
+    <linearGradient id="sky-one" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#D7E0F8" />
+      <stop offset="1" stop-color="#EFF2FA" />
+    </linearGradient>
+    <linearGradient id="far-one" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#C5D0EC" />
+      <stop offset="1" stop-color="#ADBEE0" />
+    </linearGradient>
+    <linearGradient id="mid-one" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9DB2D9" />
+      <stop offset="1" stop-color="#7E98C9" />
+    </linearGradient>
+    <linearGradient id="front-one" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7089BC" />
+      <stop offset="1" stop-color="#5A73A6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky-one)" />
+  <circle cx="636" cy="116" r="56" fill="#FAF9F5" opacity=".8" />
+  <g fill="#FAF9F5" opacity=".55">
+    <ellipse cx="196" cy="128" rx="72" ry="20" />
+    <ellipse cx="252" cy="118" rx="44" ry="16" />
+    <ellipse cx="612" cy="206" rx="58" ry="15" />
+  </g>
+
+  <path d="M0 302 118 196l82 82 96-116 112 132 78-74 128 116 106-72 80 44v192H0Z" fill="url(#far-one)" />
+  <path d="M0 372 126 272l104 76 104-88 138 112 96-70 132 96 100-52v154H0Z" fill="url(#mid-one)" />
+  <path d="M0 430 150 330l104 70 94-60 132 88 120-70 100 58 100-40v124H0Z" fill="url(#front-one)" />
+  <path d="M0 462c142-38 286-36 430 2s258 32 370-8v44H0Z" fill="#4C6395" opacity=".62" />
+
+  <g fill="#46577F" opacity=".55">
+    <path d="M152 118c4-6 8-6 12 0 3-6 7-6 10 0z" />
+    <path d="M196 140c4-6 8-6 12 0 3-6 7-6 10 0z" />
+  </g>
+  <path d="m106 74 2.6 5.9 6.4.8-4.7 4.5 1.1 6.3-5.4-3-5.6 3 1.1-6.3-4.7-4.5 6.5-.8Z" fill="#A78BC4" opacity=".65" />
+</svg>
