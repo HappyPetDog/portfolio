@@ -1,0 +1,71 @@
+@if (variant() === 'cards') {
+  <ul class="SocialCards" [attr.aria-label]="label()">
+    @for (link of links(); track link.label) {
+      <li>
+        <a
+          class="SocialCard"
+          [href]="link.href"
+          [attr.target]="isExternal(link.href) ? '_blank' : null"
+          [attr.rel]="isExternal(link.href) ? 'noopener noreferrer' : null"
+        >
+          <span class="SocialCardIcon">
+            <app-icon
+              [name]="link.icon"
+              [size]="20"
+            />
+          </span>
+          <span class="SocialCardCopy">
+            <span class="SocialCardLabel">{{ link.label }}</span>
+            <span class="SocialCardDescription">{{ link.description }}</span>
+          </span>
+          <app-icon
+            class="SocialCardArrow"
+            name="arrow-up-right"
+            [size]="18"
+          />
+        </a>
+      </li>
+    }
+  </ul>
+} @else if (variant() === 'pills') {
+  <ul class="SocialPills" [attr.aria-label]="label()">
+    @for (link of links(); track link.label) {
+      <li>
+        <a
+          class="SocialPill"
+          [href]="link.href"
+          [attr.target]="isExternal(link.href) ? '_blank' : null"
+          [attr.rel]="isExternal(link.href) ? 'noopener noreferrer' : null"
+        >
+          <span class="SocialPillIcon">
+            <app-icon
+              [name]="link.icon"
+              [size]="17"
+            />
+          </span>
+          <span>{{ link.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+} @else {
+  <ul class="SocialInline" [attr.aria-label]="label()">
+    @for (link of links(); track link.label) {
+      <li>
+        <a
+          class="SocialInlineLink"
+          [href]="link.href"
+          [attr.target]="isExternal(link.href) ? '_blank' : null"
+          [attr.rel]="isExternal(link.href) ? 'noopener noreferrer' : null"
+          [attr.aria-label]="link.label"
+          [attr.title]="link.label"
+        >
+          <app-icon
+            [name]="link.icon"
+            [size]="19"
+          />
+        </a>
+      </li>
+    }
+  </ul>
+}

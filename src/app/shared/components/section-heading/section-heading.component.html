@@ -1,0 +1,18 @@
+<div
+  class="SectionHeading"
+  [class.SectionHeadingCenter]="align() === 'center'"
+  [class.SectionHeadingLarge]="size() === 'large'"
+>
+  @if (eyebrow()) {
+    <span class="Eyebrow">{{ eyebrow() }}</span>
+  }
+  <h2 class="Display2 SectionHeadingTitle">
+    {{ title() }}
+    @if (accent()) {
+      <span class="SectionHeadingAccent">{{ accent() }}</span>
+    }
+  </h2>
+  @if (supporting()) {
+    <p class="Lead SectionHeadingSupporting">{{ supporting() }}</p>
+  }
+</div>

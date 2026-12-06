@@ -1,0 +1,87 @@
+<div class="NavShell" [class.NavShellScrolled]="scrolled()">
+  <div class="NavBar">
+    <a class="Brand" href="#home" (click)="closeMenu()" aria-label="Yuki — back to home">
+      <app-icon
+        class="BrandSpark"
+        name="sparkles"
+        [size]="16"
+      />
+      {{ profile.brand }}
+    </a>
+
+    <nav class="Nav" aria-label="Primary navigation">
+      <ul class="NavLinks">
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              class="NavLink"
+              [class.NavLinkActive]="isActive(link.id)"
+              [href]="'#' + link.id"
+              [attr.aria-current]="isActive(link.id) ? 'page' : null"
+              (click)="onNavClick(link.id)"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="NavActions">
+      <button
+        class="IconButton"
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+        [attr.aria-pressed]="isDark()"
+      >
+        <app-icon
+          [name]="isDark() ? 'sun' : 'moon'"
+          [size]="16"
+        />
+      </button>
+
+      <button
+        class="IconButton MenuButton"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-navigation"
+        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      >
+        <app-icon
+          [name]="menuOpen() ? 'close' : 'menu'"
+          [size]="19"
+        />
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <nav class="MobileMenu" id="mobile-navigation" aria-label="Mobile navigation">
+      <ul class="MobileMenuLinks">
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              class="MobileMenuLink"
+              [class.MobileMenuLinkActive]="isActive(link.id)"
+              [href]="'#' + link.id"
+              [attr.aria-current]="isActive(link.id) ? 'page' : null"
+              (click)="onNavClick(link.id)"
+            >
+              <span>{{ link.label }}</span>
+              <app-icon
+                name="arrow-down"
+                [size]="15"
+              />
+            </a>
+          </li>
+        }
+      </ul>
+      <div class="MobileMenuFooter">
+        <span class="AvailabilityDot" aria-hidden="true"></span>
+        <span>Open to opportunities</span>
+      </div>
+    </nav>
+  }
+</div>

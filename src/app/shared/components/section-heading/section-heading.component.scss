@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.SectionHeading {
+  max-width: 40rem;
+}
+
+.SectionHeadingTitle {
+  margin-top: 0.7rem;
+}
+
+.SectionHeadingAccent {
+  color: var(--purple-strong);
+  display: inline;
+}
+
+.SectionHeadingSupporting {
+  margin-top: 0.85rem;
+  max-width: 32rem;
+}
+
+.SectionHeadingCenter {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.SectionHeadingCenter .SectionHeadingSupporting {
+  margin-inline: auto;
+}
+
+.SectionHeadingLarge {
+  max-width: 50rem;
+}
+
+.SectionHeadingLarge .SectionHeadingTitle {
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+}
+
+@media (max-width: 640px) {
+  .SectionHeadingSupporting {
+    font-size: 0.98rem;
+  }
+}

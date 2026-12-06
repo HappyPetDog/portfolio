@@ -1,0 +1,243 @@
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: contents;
+}
+
+.NavShell {
+  left: 0;
+  padding-inline: clamp(1.25rem, 5vw, 6.5rem);
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0.7rem;
+  z-index: 100;
+}
+
+.NavBar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  margin-inline: auto;
+  max-width: none;
+  min-height: 2.9rem;
+  width: 100%;
+}
+
+.Brand {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  flex: 1 1 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  gap: 0.35rem;
+  justify-content: flex-start;
+  letter-spacing: 0.13em;
+  margin-left: -0.62rem;
+  padding: 0.38rem 0.62rem;
+  pointer-events: auto;
+}
+
+/* The brand intentionally stays free of the nav pill background: the logo
+   reads as plain text in every section instead of gaining a scrolled pill. */
+.BrandSpark {
+  color: var(--purple-strong);
+}
+
+.Nav {
+  align-items: center;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-pill);
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: 0.28rem;
+  pointer-events: auto;
+  transition:
+    box-shadow var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.NavShellScrolled .Nav {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.NavLinks {
+  align-items: center;
+  display: flex;
+  gap: 0.05rem;
+  justify-content: center;
+}
+
+.NavLink {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.48rem 0.78rem;
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.NavLink:hover {
+  background: color-mix(in srgb, var(--purple) 15%, transparent);
+  color: var(--ink);
+}
+
+.NavLinkActive {
+  background: var(--purple-strong);
+  color: var(--on-purple);
+}
+
+.NavActions {
+  align-items: center;
+  display: flex;
+  flex: 1 1 0;
+  gap: 0.35rem;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.IconButton {
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  display: inline-flex;
+  height: 2.35rem;
+  justify-content: center;
+  padding: 0;
+  transition:
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+  width: 2.35rem;
+}
+
+.IconButton:hover {
+  background: var(--bg-elevated);
+  border-color: var(--purple);
+  color: var(--purple-strong);
+  transform: rotate(-6deg);
+}
+
+.MenuButton {
+  display: none;
+}
+
+.MobileMenu {
+  animation: menu-in 0.22s var(--ease) both;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  left: clamp(1.25rem, 5vw, 6.5rem);
+  margin-inline: auto;
+  max-width: none;
+  padding: 0.55rem;
+  pointer-events: auto;
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 6.5rem);
+  top: calc(100% + 0.55rem);
+}
+
+.MobileMenuLinks {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.MobileMenuLink {
+  align-items: center;
+  border-radius: var(--radius-md);
+  color: var(--ink-soft);
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  justify-content: space-between;
+  padding: 0.75rem 0.9rem;
+}
+
+.MobileMenuLink app-icon {
+  opacity: 0.55;
+  transform: rotate(-90deg);
+}
+
+.MobileMenuLinkActive {
+  background: var(--purple-strong);
+  color: var(--on-purple);
+}
+
+.MobileMenuFooter {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  gap: 0.5rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.9rem 0.15rem;
+  text-transform: uppercase;
+}
+
+.AvailabilityDot {
+  background: #6cae7b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(108, 174, 123, 0.18);
+  height: 0.42rem;
+  width: 0.42rem;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@include below(1080px) {
+  .Nav {
+    display: none;
+  }
+
+  .MenuButton {
+    display: inline-flex;
+  }
+}
+
+@include below(420px) {
+  .NavShell {
+    top: 0.55rem;
+  }
+
+  .Brand {
+    font-size: 0.92rem;
+  }
+
+  .IconButton {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+}
