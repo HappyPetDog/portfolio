@@ -1,0 +1,90 @@
+<section class="Section Projects SectionPeri" id="projects" aria-label="Selected projects">
+  <span class="ProjectsGlow" aria-hidden="true"></span>
+  <div class="ProjectsDots DotGrid" aria-hidden="true"></div>
+
+  <div class="ProjectsHeader" appReveal>
+    <app-section-heading
+      [accent]="projects.headingAccent"
+      [eyebrow]="projects.eyebrow"
+      [supporting]="projects.supporting"
+      [title]="projects.heading"
+    />
+
+    <a
+      class="ProjectsViewAll"
+      [href]="projects.viewAllUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {{ projects.viewAllLabel }}
+      <app-icon
+        name="arrow-right"
+        [size]="14"
+      />
+    </a>
+  </div>
+
+  <div class="ProjectsGrid">
+    @for (project of projects.items; track project.id; let index = $index) {
+      <article class="ProjectCard" appReveal [revealDelay]="index * 70">
+        <div class="ProjectCardMedia">
+          <app-asset-image
+            [alt]="project.thumbnail.alt"
+            [fallback]="project.thumbnail.fallback"
+            [storagePath]="project.thumbnail.storagePath"
+          />
+        </div>
+
+        <div class="ProjectCardBody">
+          <h3 class="ProjectCardTitle">{{ project.title }}</h3>
+          <p class="ProjectCardDescription" [title]="project.description">
+            {{ project.description }}
+          </p>
+
+          @if (project.tags.length) {
+            <ul class="ProjectCardTags" aria-label="Technologies used">
+              @for (tag of project.tags; track tag) {
+                <li class="Tag">{{ tag }}</li>
+              }
+            </ul>
+          }
+
+          @if (project.repoUrl || project.liveUrl) {
+            <div class="ProjectCardLinks">
+              @if (project.repoUrl) {
+                <a
+                  class="ProjectCardLink"
+                  [href]="project.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <app-icon
+                    name="github"
+                    [size]="13"
+                  />
+                  Repository
+                </a>
+              }
+              @if (project.liveUrl) {
+                <a
+                  class="ProjectCardLink"
+                  [href]="project.liveUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <app-icon
+                    name="external"
+                    [size]="13"
+                  />
+                  Live
+                </a>
+              }
+            </div>
+          } @else if (project.status) {
+            <p class="ProjectCardStatus">{{ project.status }}</p>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

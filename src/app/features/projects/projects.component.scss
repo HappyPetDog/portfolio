@@ -1,0 +1,260 @@
+@use '../../../styles/mixins' as *;
+
+/* Mobile and tablet keep their natural content height. Desktop uses one
+   viewport like the rest of the slides. */
+.Projects {
+  height: auto;
+  min-height: 100dvh;
+}
+
+.ProjectsGlow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--purple) 26%, transparent),
+    transparent 68%
+  );
+  border-radius: 50%;
+  height: 34rem;
+  position: absolute;
+  right: -10rem;
+  top: -10rem;
+  width: 34rem;
+  z-index: -1;
+}
+
+.ProjectsDots {
+  bottom: 8%;
+  color: var(--purple-strong);
+  height: 6rem;
+  left: 3%;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+  position: absolute;
+  width: 8rem;
+  z-index: -1;
+}
+
+.ProjectsHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ProjectsHeader app-section-heading {
+  flex: 1 1 auto;
+}
+
+.ProjectsViewAll {
+  align-items: center;
+  color: var(--purple-strong);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  gap: 0.4rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.6rem;
+  transition:
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+  white-space: nowrap;
+}
+
+.ProjectsViewAll:hover {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.ProjectsGrid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@include below(900px) {
+  .ProjectsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ProjectCard {
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.ProjectCard:hover {
+  border-color: color-mix(in srgb, var(--purple) 38%, var(--line));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.ProjectCardMedia {
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--periwinkle) 55%, var(--bg-elevated));
+  /* Keep the artwork from pushing the grid taller than one viewport on
+     wide-but-short screens. */
+  max-height: min(34vh, 24rem);
+  overflow: hidden;
+}
+
+.ProjectCardMedia app-asset-image {
+  height: 100%;
+  transition: transform 0.6s var(--ease);
+  width: 100%;
+}
+
+.ProjectCard:hover .ProjectCardMedia app-asset-image {
+  transform: scale(1.035);
+}
+
+.ProjectCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.05rem 1.15rem 1.15rem;
+}
+
+.ProjectCardTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ProjectCardDescription {
+  -webkit-box-orient: vertical;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  font-size: 0.78rem;
+  -webkit-line-clamp: 4;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+.ProjectCardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.ProjectCardStatus {
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  text-transform: uppercase;
+}
+
+.ProjectCardTags .Tag {
+  font-size: 0.64rem;
+  padding: 0.28rem 0.65rem;
+}
+
+.ProjectCardLinks {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.45rem;
+}
+
+.ProjectCardLink {
+  align-items: center;
+  color: var(--purple-strong);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  gap: 0.3rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@include above(901px) {
+  .Projects {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: clamp(3rem, 6.5vh, 5rem) clamp(2.5rem, 5.5vh, 4rem);
+  }
+
+  @media (max-height: 880px) {
+    .ProjectsHeader {
+      margin-bottom: 1rem;
+    }
+
+    .ProjectCardMedia {
+      max-height: min(27vh, 24rem);
+    }
+
+    .ProjectCardBody {
+      gap: 0.55rem;
+      padding: 0.95rem 1.05rem 1.05rem;
+    }
+  }
+
+  @media (max-height: 800px) {
+    .Projects {
+      padding-bottom: clamp(1.5rem, 4vh, 3rem);
+    }
+
+    .ProjectsHeader {
+      margin-bottom: 0.9rem;
+    }
+
+    .ProjectCardMedia {
+      max-height: min(25vh, 24rem);
+    }
+
+    .ProjectCardBody {
+      gap: 0.5rem;
+      padding: 0.9rem 1rem 1rem;
+    }
+  }
+}
+
+@include below(760px) {
+  .ProjectsHeader {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ProjectsViewAll {
+    margin-top: 0;
+  }
+}
+
+@include below(600px) {
+  .ProjectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ProjectCardMedia {
+    aspect-ratio: 16 / 8;
+  }
+
+  .ProjectCardTitle {
+    font-size: 0.86rem;
+  }
+}
+
+:host {
+  display: block;
+}

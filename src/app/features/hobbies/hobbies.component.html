@@ -1,0 +1,42 @@
+<section class="Section Hobbies SectionCream" id="hobbies" aria-label="Outside the IDE">
+  <div class="HobbiesInner">
+    <div class="HobbiesHeader" appReveal>
+      <app-section-heading
+        [accent]="hobbies.headingAccent"
+        [eyebrow]="hobbies.eyebrow"
+        [supporting]="hobbies.supporting"
+        [title]="hobbies.heading"
+      />
+    </div>
+
+    <div class="HobbiesGrid">
+      @for (hobby of hobbies.items; track hobby.id; let index = $index) {
+        <article
+          class="HobbyCard"
+          [attr.data-tone]="hobby.tone"
+          appReveal
+          [revealDelay]="index * 70"
+        >
+          <div
+            class="HobbyCardArt"
+            [attr.data-fit]="hobby.imageFit"
+            aria-hidden="true"
+          >
+            <img
+              class="HobbyCardImage"
+              [src]="hobby.image"
+              [attr.data-fit]="hobby.imageFit"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+
+          <div class="HobbyCardCopy">
+            <h3 class="HobbyCardTitle">{{ hobby.name }}</h3>
+            <p class="HobbyCardDescription">{{ descriptionFor(hobby) }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

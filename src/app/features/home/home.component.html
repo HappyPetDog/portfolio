@@ -1,0 +1,75 @@
+<section class="Section Hero SectionHero" id="home" aria-labelledby="hero-title">
+  <span class="HeroBlob HeroBlobLeft" aria-hidden="true"></span>
+  <span class="HeroBlob HeroBlobRight" aria-hidden="true"></span>
+  <div class="HeroDots DotGrid" aria-hidden="true"></div>
+
+  <div class="HeroInner">
+    <div class="HeroVisual">
+      <div class="PortraitOrbit">
+        <span class="PortraitOrbitRing PortraitOrbitRingOuter" aria-hidden="true"></span>
+        <span class="PortraitOrbitRing PortraitOrbitRingInner" aria-hidden="true"></span>
+        <span class="PortraitOrbitOrb PortraitOrbitOrbSage" aria-hidden="true"></span>
+        <span class="PortraitOrbitOrb PortraitOrbitOrbCoral" aria-hidden="true"></span>
+
+        <div class="PortraitOrbitFrame">
+          <app-asset-image
+            [alt]="hero.image.alt"
+            [fallback]="hero.image.fallback"
+            [priority]="true"
+            [storagePath]="hero.image.storagePath"
+          />
+        </div>
+
+      </div>
+    </div>
+
+    <div class="HeroCopy">
+      <span class="AvailabilityPill">
+        <span class="AvailabilityPillDot" aria-hidden="true"></span>
+        {{ hero.availability }}
+      </span>
+
+      <h1 class="Display1 HeroTitle" id="hero-title">
+        {{ hero.greeting }}
+        <span class="HeroName">
+          {{ hero.name }}!
+          <svg class="HeroUnderline" viewBox="0 0 190 14" fill="none" aria-hidden="true">
+            <path
+              d="M3 10C47 3 111 2 187 8"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+      </h1>
+
+      <p class="HeroTagline">{{ hero.tagline }}</p>
+
+      <div class="HeroActions">
+        <a class="Btn BtnPrimary" [href]="'#' + hero.primaryCta.target">
+          {{ hero.primaryCta.label }}
+          <app-icon
+            name="arrow-right"
+            [size]="16"
+          />
+        </a>
+        <a class="Btn BtnGhost" [href]="'#' + hero.secondaryCta.target">
+          <app-icon
+            name="mail"
+            [size]="15"
+          />
+          {{ hero.secondaryCta.label }}
+        </a>
+      </div>
+
+      <p class="HeroCredentials">
+        <app-icon
+          name="graduation"
+          [size]="14"
+        />
+        {{ hero.credentials }}
+      </p>
+    </div>
+  </div>
+</section>

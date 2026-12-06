@@ -1,0 +1,153 @@
+@use '../../../styles/mixins' as *;
+
+.HobbiesInner {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+}
+
+.HobbiesHeader {
+  max-width: 27rem;
+}
+
+.HobbiesGrid {
+  display: grid;
+  gap: clamp(0.7rem, 1.2vw, 1rem);
+  grid-auto-rows: minmax(clamp(8rem, 12vw, 10rem), auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.HobbyCard {
+  align-items: center;
+  background: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: clamp(0.8rem, 1.1vw, 1.2rem);
+  min-width: 0;
+  padding: clamp(1rem, 1.4vw, 1.4rem);
+  transition:
+    transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.HobbyCard[data-tone='peri'] {
+  background: color-mix(in srgb, var(--periwinkle) 38%, var(--bg-elevated));
+}
+
+.HobbyCard[data-tone='sage'] {
+  background: color-mix(in srgb, var(--sage) 62%, var(--bg-elevated));
+}
+
+.HobbyCard[data-tone='purple'] {
+  background: color-mix(in srgb, var(--purple) 20%, var(--bg-elevated));
+}
+
+.HobbyCard[data-tone='coral'] {
+  background: color-mix(in srgb, var(--coral) 22%, var(--bg-elevated));
+}
+
+.HobbyCard:hover {
+  border-color: color-mix(in srgb, var(--purple) 32%, var(--line));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.HobbyCardArt {
+  align-items: center;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--bg-elevated) 58%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  overflow: hidden;
+  width: clamp(5rem, 8vw, 6.4rem);
+}
+
+.HobbyCardArt[data-fit='contain'] {
+  background: #f4eee1;
+}
+
+.HobbyCardImage {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.HobbyCardImage[data-fit='contain'] {
+  object-fit: contain;
+  padding: 0.4rem;
+}
+
+.HobbyCardCopy {
+  min-width: 0;
+}
+
+.HobbyCardTitle {
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.HobbyCardDescription {
+  color: var(--ink-soft);
+  font-size: clamp(0.76rem, 0.45rem + 0.6vw, 0.84rem);
+  line-height: 1.42;
+  margin-top: 0.3rem;
+}
+
+/* The longer hobby copy needs a little more vertical room on shorter
+   desktops, so trim the generous section padding before shrinking text. */
+@include below(1300px) {
+  .Hobbies {
+    padding-block: clamp(4rem, 6vh, 5rem);
+  }
+}
+
+@include below(1100px) {
+  .Hobbies {
+    padding-block: clamp(3rem, 5.5vh, 4.5rem);
+  }
+
+  .HobbiesInner {
+    gap: 1.6rem;
+    grid-template-columns: 1fr;
+  }
+
+  .HobbiesHeader {
+    max-width: 38rem;
+  }
+}
+
+@include below(600px) {
+  .HobbiesGrid {
+    gap: 0.65rem;
+    grid-auto-rows: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .HobbyCard {
+    padding: 1rem 1.1rem;
+  }
+
+  .HobbyCardTitle {
+    font-size: 0.95rem;
+  }
+
+  .HobbyCardDescription {
+    font-size: 0.76rem;
+  }
+}
+
+:host {
+  display: block;
+}

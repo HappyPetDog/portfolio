@@ -1,0 +1,142 @@
+@use '../../../styles/mixins' as *;
+
+.Contact {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tint-lavender) 88%, var(--bg-elevated)) 0%,
+      color-mix(in srgb, var(--periwinkle) 58%, var(--tint-lavender)) 54%,
+      color-mix(in srgb, var(--purple) 42%, var(--tint-lavender)) 100%
+    );
+  justify-content: flex-end;
+  padding-bottom: 0;
+  padding-top: calc(var(--nav-height) + 1.5rem);
+}
+
+.ContactInner {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.ContactTitle {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  margin-top: 0.85rem;
+  max-width: 20ch;
+}
+
+.ContactAccent {
+  color: var(--purple-strong);
+}
+
+.ContactSupporting {
+  margin-top: 0.8rem;
+  max-width: 30rem;
+}
+
+.ContactButton {
+  margin-top: 1.5rem;
+  min-height: 2.9rem;
+  padding-inline: 1.5rem;
+}
+
+.ContactLinks {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.ContactNote {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.9rem;
+}
+
+.SiteFooter {
+  align-items: center;
+  background: color-mix(in srgb, var(--purple) 42%, var(--tint-lavender));
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: auto 1fr auto;
+  margin-inline: calc(-1 * clamp(1.25rem, 5vw, 6.5rem));
+  margin-top: 1.5rem;
+  padding: 1.35rem clamp(1.25rem, 5vw, 6.5rem) 1.5rem;
+  width: calc(100% + 2 * clamp(1.25rem, 5vw, 6.5rem));
+}
+
+.SiteFooterBrand {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.SiteFooterTagline {
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.SiteFooterMeta {
+  align-items: center;
+  color: var(--ink-faint);
+  display: flex;
+  font-size: 0.56rem;
+  gap: 1.25rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.SiteFooterTop {
+  align-items: center;
+  color: var(--ink-soft);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  gap: 0.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--duration) var(--ease);
+}
+
+.SiteFooterTop:hover {
+  color: var(--purple-strong);
+}
+
+@include below(760px) {
+  .ContactTitle {
+    font-size: 1.95rem;
+  }
+}
+
+@include below(680px) {
+  .SiteFooter {
+    gap: 0.6rem;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .SiteFooterMeta {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+}
+
+@include below(480px) {
+  .ContactButton {
+    width: 100%;
+  }
+}
+
+:host {
+  display: block;
+}

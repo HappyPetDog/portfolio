@@ -1,0 +1,158 @@
+<section class="Section Skills SectionCream" id="skills" aria-label="skills and experience">
+  <span class="SkillsHill" aria-hidden="true"></span>
+  <span class="SkillsGlow" aria-hidden="true"></span>
+  <div class="SkillsDots DotGrid" aria-hidden="true"></div>
+
+  <div class="SkillsInner">
+    <div class="SkillsHeader" appReveal>
+      <app-section-heading
+        [accent]="skills.headingAccent"
+        [eyebrow]="skills.eyebrow"
+        [supporting]="skills.supporting"
+        [title]="skills.heading"
+      />
+    </div>
+
+    <div class="SkillsCards" appReveal [revealDelay]="120">
+      <article class="SkillCard SkillCardTechnical">
+        <header class="SkillCardHeader">
+          <h3 class="SkillCardTitle">
+            <span class="SkillCardIcon">
+              <app-icon
+                name="code"
+                [size]="16"
+              />
+            </span>
+            {{ skills.technicalTitle }}
+          </h3>
+          <p class="SkillCardNote">{{ skills.technicalDescription }}</p>
+        </header>
+
+        <div
+          class="SkillCardBody SkillCardBodyPages"
+          role="region"
+          aria-label="Technical skills"
+          tabindex="0"
+          appSnapScroll
+          appScrollCue
+        >
+          @for (page of skillPages; track $index; let isLastPage = $last) {
+            <div class="SkillPage">
+              <ul class="SkillGrid">
+                @for (skill of page; track skill.name) {
+                  <li class="SkillTile">
+                    <span class="SkillTileIcon" [attr.data-tone]="skill.tone">
+                      @if (skill.iconUrl) {
+                        <img
+                          class="SkillTileLogo"
+                          [src]="skill.iconUrl"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      } @else {
+                        <app-icon
+                          [name]="skill.icon"
+                          [size]="24"
+                        />
+                      }
+                    </span>
+                    <span class="SkillTileName">{{ skill.name }}</span>
+                  </li>
+                }
+                @if (isLastPage) {
+                  <li class="SkillLearning">
+                    <span class="SkillLearningIcon">
+                      <app-icon
+                        name="sparkles"
+                        [size]="18"
+                      />
+                    </span>
+                    <span>{{ skills.learningNote }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+        <span class="SkillCardFade" aria-hidden="true"></span>
+        <span class="SkillCardHint" aria-hidden="true">
+          psst… more below ↓
+        </span>
+      </article>
+
+      <article class="SkillCard SkillCardExperience">
+        <header class="SkillCardHeader">
+          <h3 class="SkillCardTitle">
+            <span class="SkillCardIcon SkillCardIconSage">
+              <app-icon
+                name="briefcase"
+                [size]="16"
+              />
+            </span>
+            {{ skills.experienceTitle }}
+          </h3>
+          <p class="SkillCardNote">{{ skills.experienceDescription }}</p>
+        </header>
+
+        <div
+          class="SkillCardBody SkillCardBodyTimeline"
+          role="list"
+          aria-label="Experience timeline"
+          tabindex="0"
+          appSnapScroll
+        >
+          @for (item of skills.experience; track item.company + item.period; let isFirst = $first) {
+            <article
+              class="ExpItem"
+              [class.ExpItemLead]="isFirst"
+              role="listitem"
+            >
+              <span class="ExpItemMarker" aria-hidden="true"></span>
+              <span
+                class="ExpItemLogo"
+                [attr.data-theme]="item.logoTheme ?? 'light'"
+              >
+                <img [src]="item.logo" [alt]="item.logoAlt" loading="lazy" />
+              </span>
+              <div class="ExpItemBody">
+                <div class="ExpItemHeading">
+                  <h4 class="ExpItemCompany">{{ item.company }}</h4>
+                  <span class="ExpItemPeriod">{{ item.period }}</span>
+                </div>
+                <p class="ExpItemRole">
+                  {{ item.role }}
+                  <span class="ExpItemLocation">· {{ item.location }}</span>
+                </p>
+                <ul class="ExpItemSkills" aria-label="skills used in this role">
+                  @for (skill of item.skills; track skill) {
+                    <li>{{ skill }}</li>
+                  }
+                </ul>
+                <ul class="ExpItemHighlights">
+                  @for (highlight of item.highlights; track highlight) {
+                    <li>{{ highlight }}</li>
+                  }
+                </ul>
+              </div>
+            </article>
+          }
+        </div>
+      </article>
+    </div>
+
+    <div class="SkillsActions" appReveal [revealDelay]="180">
+      <a
+        class="Btn BtnPrimary SkillsResume"
+        [href]="resumeHref$ | async"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View my resume
+        <app-icon
+          name="download"
+          [size]="15"
+        />
+      </a>
+    </div>
+  </div>
+</section>

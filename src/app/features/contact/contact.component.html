@@ -1,0 +1,42 @@
+<section class="Section Contact SectionLavender" id="contact" aria-label="contact">
+  <div class="ContactInner" appReveal>
+    <span class="Eyebrow">{{ contact.eyebrow }}</span>
+
+    <h2 class="Display2 ContactTitle">
+      {{ contact.heading }}
+      <span class="ContactAccent">{{ contact.headingAccent }}</span>
+    </h2>
+
+    <p class="Lead ContactSupporting">{{ contact.supporting }}</p>
+
+    <a class="Btn BtnPrimary ContactButton" [href]="contact.buttonHref">
+      {{ contact.buttonLabel }}
+      <app-icon
+        name="arrow-right"
+        [size]="16"
+      />
+    </a>
+
+    <div class="ContactLinks">
+      <app-social-links
+        label="contact links"
+        variant="inline"
+        [links]="socialLinks"
+      />
+    </div>
+
+    <p class="ContactNote">{{ contact.note }}</p>
+  </div>
+
+  <footer class="SiteFooter">
+    <a class="SiteFooterBrand" href="#home">{{ profile.brand }}</a>
+    <p class="SiteFooterTagline">{{ contact.footerTagline }}</p>
+    <div class="SiteFooterMeta">
+      <span class="Mono">© {{ year }} {{ profile.name }}</span>
+      <a class="SiteFooterTop" href="#home">
+        Back to top
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+</section>

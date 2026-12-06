@@ -1,0 +1,215 @@
+@use '../../../styles/mixins' as *;
+
+.AboutGlow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--lime) 55%, transparent),
+    transparent 68%
+  );
+  border-radius: 50%;
+  bottom: -16rem;
+  height: 32rem;
+  position: absolute;
+  right: -10rem;
+  width: 32rem;
+  z-index: -1;
+}
+
+.AboutDots {
+  color: var(--mint);
+  height: 6rem;
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+  position: absolute;
+  right: 3%;
+  top: 12%;
+  width: 8rem;
+  z-index: -1;
+}
+
+.AboutInner {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.AboutContent {
+  max-width: 39rem;
+}
+
+.IdentityList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.65rem;
+}
+
+.IdentityPill {
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  gap: 0.45rem;
+  line-height: 1;
+  padding: 0.42rem 0.75rem 0.42rem 0.42rem;
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.IdentityPill:hover {
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+}
+
+.IdentityPillIcon {
+  align-items: center;
+  background: var(--purple);
+  border-radius: 50%;
+  color: #3b2f4c;
+  display: inline-flex;
+  height: 1.5rem;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.IdentityPill:nth-child(2) .IdentityPillIcon {
+  background: var(--periwinkle);
+  color: #2f3350;
+}
+
+.IdentityPill:nth-child(3) .IdentityPillIcon {
+  background: var(--lime);
+  color: #39432f;
+}
+
+.IdentityPill:nth-child(4) .IdentityPillIcon {
+  background: var(--coral);
+  color: #4a2d29;
+}
+
+/* In dark mode the secondary chips get darker backgrounds, so their icons
+   flip light. The developer chip follows the same pattern with a darker
+   purple so the icon can switch too. */
+:host-context([data-theme='dark']) {
+  .IdentityPill:first-child .IdentityPillIcon {
+    background: var(--purple-strong);
+    color: #f1e8ff;
+  }
+
+  .IdentityPill:nth-child(2) .IdentityPillIcon {
+    color: #dbe2ff;
+  }
+
+  .IdentityPill:nth-child(3) .IdentityPillIcon {
+    color: #e4f5d9;
+  }
+
+  .IdentityPill:nth-child(4) .IdentityPillIcon {
+    color: #ffe4df;
+  }
+}
+
+/* ------------------------------------------------------------------ photo */
+.AboutMedia {
+  margin-inline: auto;
+  max-width: clamp(19rem, 28vw, 34rem);
+  position: relative;
+  width: 100%;
+}
+
+.AboutPhoto {
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  margin: 0;
+  padding: 0.7rem 0.7rem 0;
+  position: relative;
+  transform: rotate(-3.5deg);
+  transition: transform 0.55s var(--ease);
+}
+
+.AboutMedia:hover .AboutPhoto {
+  transform: rotate(-1deg) translateY(-3px);
+}
+
+.AboutPhotoFrame {
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--periwinkle) 55%, var(--bg-elevated));
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.AboutPhotoFrame app-asset-image {
+  height: 100%;
+  width: 100%;
+}
+
+.AboutPhotoCaption {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+  padding: 0.6rem 0.4rem 0.7rem;
+  text-align: center;
+}
+
+.AboutBadge {
+  align-items: center;
+  background: var(--lime);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  color: #39432f;
+  display: inline-flex;
+  height: 2.75rem;
+  justify-content: center;
+  position: absolute;
+  right: -0.6rem;
+  top: -0.75rem;
+  transform: rotate(10deg);
+  width: 2.75rem;
+}
+
+@include below(760px) {
+  .AboutInner {
+    gap: 2.2rem;
+    grid-template-columns: 1fr;
+  }
+
+  .AboutContent {
+    max-width: 38rem;
+  }
+
+  .AboutMedia {
+    max-width: 20rem;
+  }
+}
+
+@include below(480px) {
+  .AboutMedia {
+    max-width: 17rem;
+  }
+
+  .IdentityList {
+    display: grid;
+    gap: 0.45rem;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .IdentityPill {
+    font-size: 0.78rem;
+  }
+}
+
+:host {
+  display: block;
+}

@@ -1,0 +1,49 @@
+<section class="Section About SectionSage" id="about" aria-label="about me">
+  <span class="AboutGlow" aria-hidden="true"></span>
+  <div class="AboutDots DotGrid" aria-hidden="true"></div>
+
+  <div class="AboutInner">
+    <div class="AboutContent" appReveal>
+      <app-section-heading
+        [accent]="about.headingAccent"
+        [eyebrow]="about.eyebrow"
+        [supporting]="about.description"
+        [title]="about.heading"
+      />
+
+      <ul class="IdentityList" aria-label="A few words that describe me">
+        @for (label of about.labels; track label.label) {
+          <li class="IdentityPill">
+            <span class="IdentityPillIcon">
+              <app-icon
+                [name]="label.icon"
+                [size]="13"
+              />
+            </span>
+            {{ label.label }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="AboutMedia" appReveal [revealDelay]="120">
+      <figure class="AboutPhoto">
+        <div class="AboutPhotoFrame">
+          <app-asset-image
+            [alt]="about.image.alt"
+            [fallback]="about.image.fallback"
+            [storagePath]="about.image.storagePath"
+          />
+        </div>
+        <figcaption class="AboutPhotoCaption">{{ about.caption }}</figcaption>
+      </figure>
+
+      <span class="AboutBadge" aria-hidden="true">
+        <app-icon
+          name="sparkles"
+          [size]="17"
+        />
+      </span>
+    </div>
+  </div>
+</section>
