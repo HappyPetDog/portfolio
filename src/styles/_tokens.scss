@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Core palette */
+  --bg: #f2efe8;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f3f1ea;
+  --ink: #30332f;
+  --ink-soft: #5d635c;
+  --ink-faint: #878d86;
+  --line: rgba(48, 51, 47, 0.12);
+  --line-strong: rgba(48, 51, 47, 0.22);
+
+  --sage: #dcebdd;
+  --lime: #c7ddbb;
+  --periwinkle: #c9d1f0;
+  --purple: #a78bc4;
+  --purple-strong: #7c5c9f;
+  --coral: #d99a91;
+  --mint: #a9c8c2;
+  --gold: #d3b276;
+
+  /* section washes */
+  --tint-sage: #e3efe3;
+  --tint-peri: #e7eaf7;
+  --tint-cream: #f4eee1;
+  --tint-lavender: #e3e5f4;
+
+  --on-accent: #2f2a38;
+  --on-purple: #ffffff;
+  --nav-bg: rgba(250, 249, 245, 0.82);
+  --nav-border: rgba(48, 51, 47, 0.1);
+  --glass: rgba(255, 255, 255, 0.58);
+
+  --shadow-sm: 0 8px 24px -18px rgba(48, 51, 47, 0.4);
+  --shadow-md: 0 26px 64px -40px rgba(48, 51, 47, 0.5);
+  --shadow-card: 0 20px 48px -32px rgba(48, 51, 47, 0.42);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-card: 22px;
+  --radius-lg: 30px;
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+  --container: 1360px;
+  --nav-height: 66px;
+  --panel-pad: clamp(1.25rem, 2.1vw, 2rem);
+  --section-y: clamp(5.25rem, 7vh, 6.25rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration: 0.35s;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #191c18;
+  --bg-elevated: #242823;
+  --surface: #292d28;
+  --surface-soft: #242822;
+  --ink: #f1f0e9;
+  --ink-soft: #c4c8bf;
+  --ink-faint: #979d94;
+  --line: rgba(241, 240, 233, 0.14);
+  --line-strong: rgba(241, 240, 233, 0.26);
+
+  --sage: #3a4a3b;
+  --lime: #41533d;
+  --periwinkle: #3c4363;
+  --purple: #b79cd6;
+  --purple-strong: #8f6db4;
+  --coral: #c7867d;
+  --mint: #5c7d77;
+  --gold: #c3a46d;
+
+  --tint-sage: #2b352c;
+  --tint-peri: #292d40;
+  --tint-cream: #332f27;
+  --tint-lavender: #2c2f43;
+
+  --on-accent: #221d2b;
+  --on-purple: #ffffff;
+  --nav-bg: rgba(31, 34, 30, 0.84);
+  --nav-border: rgba(241, 240, 233, 0.12);
+  --glass: rgba(41, 45, 40, 0.62);
+
+  --shadow-sm: 0 8px 24px -18px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 26px 64px -40px rgba(0, 0, 0, 0.85);
+  --shadow-card: 0 20px 48px -32px rgba(0, 0, 0, 0.72);
+}

@@ -24,7 +24,6 @@ yarn-error.log
 
 # Visual Studio Code
 .vscode/*
-!.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
@@ -38,10 +37,27 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
+*.tsbuildinfo
 
 # Environment Variables
+.env
+.env.*
+!.env.example
 /src/environments/environment.development.ts
+# Generated at build/serve time by scripts/inject-env.js
+/src/environments/runtime-environment.js
+
+# Deployment
+.vercel/
+.netlify/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
 
 # System files
 .DS_Store
 Thumbs.db
+
+# Coding Agents
+.agents/*
