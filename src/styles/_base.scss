@@ -111,27 +111,23 @@ ol {
   padding: var(--section-y) clamp(1.25rem, 5vw, 6.5rem);
   position: relative;
   scroll-margin-top: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   width: 100%;
 }
 
-@include above(901px) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
-}
+/* Sections are full-height visually, but the page scrolls freely. Forcing
+   scroll-snap (mandatory) made a single wheel notch snap back in place,
+   while fast input could fling past several sections; free scrolling keeps
+   the page following the gesture exactly and never skips a section. */
 
-/* Tablets get the same free-scrolling treatment as phones. The desktop
-   cards need a fixed viewport height, but at these widths the stacked
-   skills content is taller than one screen, so snapping to a full-height
-   section would clip the resume CTA. */
-@include below(900px) {
+/* Tablets stack content taller than one screen, so let it flow normally.
+   Clip only horizontally so the absolutely-positioned decorative blobs
+   cannot widen the document (which otherwise leaves a dead column beside
+   the content on mobile). */
+@include below-desktop {
   .Section {
     height: auto;
-    overflow: visible;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 }
 

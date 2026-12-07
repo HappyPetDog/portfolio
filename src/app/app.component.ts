@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SectionSnapDirective } from './shared/directives/section-snap.directive';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { HomeComponent } from './features/home/home.component';
 import { AboutComponent } from './features/about/about.component';
@@ -10,6 +11,7 @@ import { ContactComponent } from './features/contact/contact.component';
 @Component({
   selector: 'app-root',
   imports: [
+    SectionSnapDirective,
     NavbarComponent,
     HomeComponent,
     AboutComponent,

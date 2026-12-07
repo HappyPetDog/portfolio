@@ -33,7 +33,6 @@
           role="region"
           aria-label="Technical skills"
           tabindex="0"
-          appSnapScroll
           appScrollCue
         >
           @for (page of skillPages; track $index; let isLastPage = $last) {
@@ -99,7 +98,7 @@
           role="list"
           aria-label="Experience timeline"
           tabindex="0"
-          appSnapScroll
+          appFitHighlights
         >
           @for (item of skills.experience; track item.company + item.period; let isFirst = $first) {
             <article

@@ -5,9 +5,9 @@ import { RESUME, SKILLS } from '../../data/portfolio.data';
 import { AssetService } from '../../core/services/asset.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { FitHighlightsDirective } from '../../shared/directives/fit-highlights.directive';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { ScrollCueDirective } from '../../shared/directives/scroll-cue.directive';
-import { SnapScrollDirective } from '../../shared/directives/snap-scroll.directive';
 
 const SKILLS_PER_PAGE = 8;
 
@@ -25,9 +25,9 @@ function chunk<T>(items: readonly T[], size: number): T[][] {
     AsyncPipe,
     IconComponent,
     SectionHeadingComponent,
+    FitHighlightsDirective,
     RevealDirective,
     ScrollCueDirective,
-    SnapScrollDirective,
   ],
   templateUrl: './skills-experience.component.html',
   styleUrl: './skills-experience.component.scss',
