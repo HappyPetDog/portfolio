@@ -30,15 +30,15 @@ export const HERO = {
   greeting: "Hi, I'm",
   name: 'Yuki',
   tagline:
-    'A developer driven by curiosity, purpose, and a desire to make a difference.',
+    'A developer driven by curiosity, purpose, and a desire to make a difference, building products that are useful, accessible, and made with care.',
   primaryCta: { label: 'View my work', target: 'projects' },
   secondaryCta: { label: 'Get in touch', target: 'contact' },
   highlights: ['Software', 'Community', 'Purpose'],
   orbitNote: 'Building with purpose.',
   credentials: 'B.S. Computer Science, Cum Laude',
   image: {
-    storagePath: 'profile/profile-photo.webp',
-    fallback: 'assets/images/profile.webp',
+    storagePath: 'profile/profile-portrait.webp',
+    fallback: 'assets/images/profile-portrait.webp',
     alt: 'Portrait of Yuki',
   } satisfies ImageAsset,
 } as const;
@@ -48,9 +48,9 @@ export const ABOUT = {
   heading: 'The person behind the',
   headingAccent: 'code.',
   description:
-    "I'm a Computer Science graduate with a passion for building meaningful software, exploring new worlds, and growing together with others.",
+    "I'm an experienced developer with a passion for building meaningful software, from full-stack features to AI-powered experiences.",
   secondary:
-    "You'll usually find me building something, playing a game, or staying active.",
+    'Outside of work, I serve as a Cluster Head in the Youth For Christ (YFC) community, helping create a safe space and foster positive growth among young people.',
   caption: 'A little slice of life, away from the keyboard.',
   image: {
     storagePath: 'about/about-photo.webp',
@@ -72,13 +72,11 @@ export const SKILLS = {
   supporting:
     'A blend of technical expertise, practical experience, and a continuous drive to learn.',
   technicalTitle: 'Technical Skills',
-  technicalDescription:
-    'The tools I use to turn ideas into real products.',
+  technicalDescription: 'The tools I use to turn ideas into real products.',
   experienceTitle: 'Experience',
   experienceDescription:
     'The teams and late-night builds that shaped how I work.',
-  learningNote:
-    "Still learning — there's always one more tool to try.",
+  learningNote: "Still learning: there's always one more tool to try.",
   items: [
     {
       name: 'TypeScript',
@@ -215,13 +213,7 @@ export const SKILLS = {
       role: 'Lead Frontend Developer (Intern)',
       period: 'Jun 2025 – Jul 2025',
       location: 'Quezon City',
-      skills: [
-        'Figma',
-        'Angular',
-        'TypeScript',
-        'HTML/CSS',
-        'Accessibility',
-      ],
+      skills: ['Figma', 'Angular', 'TypeScript', 'HTML/CSS', 'Accessibility'],
       highlights: [
         'Led frontend development for an internal web app managing employee data, skills, and user profiles.',
         'Designed UI mockups in Figma and translated them into responsive, user-friendly interfaces.',
@@ -271,8 +263,7 @@ export const PROJECTS = {
   eyebrow: 'Selected projects',
   heading: "Things I've",
   headingAccent: 'built.',
-  supporting:
-    'A mix of computer vision, student tools, and IoT side quests.',
+  supporting: 'A mix of computer vision, student tools, and IoT side quests.',
   viewAllLabel: 'View all projects',
   viewAllUrl: environment.links.projects,
   items: [
@@ -361,7 +352,7 @@ export const HOBBIES = {
       id: 'beyblade-x',
       name: 'Beyblade X',
       description:
-        "Mostly a collector since I haven't joined a tournament yet — but if I did, my deck would be Aero Pegasus 3-60R, Wizard Rod 1-60H, and Meteor Dragoon 7-70L. (Yes, I'm a meta slave.)",
+        'A collector for now, with a tournament-ready deck: Aero Pegasus 3-60R, Wizard Rod 1-60H, and Meteor Dragoon 7-70L.',
       image: 'assets/images/hobby-beyblade-x.png',
       imageFit: 'cover',
       tone: 'peri',
@@ -370,7 +361,7 @@ export const HOBBIES = {
       id: 'magic-the-gathering',
       name: 'Magic: The Gathering',
       description:
-        "I'm mainly a Commander player and have been playing for {duration}. My main commander is Ashling, the Limitless (Bracket 3), and my secondary is Hakbal of the Surging Soul (Bracket 1/2).",
+        'A Commander player for {duration}. Ashling, the Limitless is my main, with Hakbal of the Surging Soul as a backup.',
       durationStart: '2026-10-08',
       image: 'assets/images/hobby-magic-the-gathering.png',
       imageFit: 'contain',
@@ -380,7 +371,7 @@ export const HOBBIES = {
       id: 'genshin-impact',
       name: 'Genshin Impact',
       description:
-        "F2P since version 1.0 and a Nefer main. I keep playing for the lore (so goated) and the open-world exploration it gives.",
+        'Free-to-play since version 1.0 and a Nefer main, still here for the lore and open-world exploration.',
       image: 'assets/images/hobby-genshin-impact.webp',
       imageFit: 'cover',
       tone: 'purple',
@@ -389,7 +380,7 @@ export const HOBBIES = {
       id: 'table-tennis',
       name: 'Table Tennis',
       description:
-        "I'm still a beginner. My setup is DHS Neo Hurricane 3 for my forehand, Yinhe Mercury 2 for my backhand, and Yinhe Uranus 2 for my blade.",
+        'Still a beginner, with DHS Neo Hurricane 3 on the forehand, Yinhe Mercury 2 on the backhand, and a Yinhe Uranus 2 blade.',
       image: 'assets/images/hobby-table-tennis.webp',
       imageFit: 'cover',
       tone: 'coral',

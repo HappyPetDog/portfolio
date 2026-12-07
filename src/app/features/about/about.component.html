@@ -11,6 +11,8 @@
         [title]="about.heading"
       />
 
+      <p class="Lead AboutBody">{{ about.secondary }}</p>
+
       <ul class="IdentityList" aria-label="A few words that describe me">
         @for (label of about.labels; track label.label) {
           <li class="IdentityPill">
