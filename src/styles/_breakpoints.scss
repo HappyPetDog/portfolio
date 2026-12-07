@@ -1,0 +1,18 @@
+/* Layout breakpoints.
+ *
+ * Mirrored in `src/app/core/constants/breakpoints.ts` for the directives that
+ * gate behaviour on viewport width (SCSS and TS cannot import each other).
+ * Keep the two in sync.
+ *
+ * "Desktop" here means the viewport-locked slide layout: full-height
+ * sections, one-section-per-gesture scrolling and side-by-side cards.
+ *
+ *   >= 1200px      desktop   4-column project grid, viewport-locked slides
+ *   <= 1199px      stacked   natural-height flow, 2x2 project grid
+ *
+ * 1200px matches Material Design's "large" window class and Bootstrap's `xl`,
+ * and keeps touch-first tablets (iPad portrait 1024, iPad landscape 1180)
+ * out of the pointer-driven slide experience.
+ */
+$bp-desktop: 1200px;
+$bp-below-desktop: 1199px;

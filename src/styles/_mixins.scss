@@ -1,3 +1,7 @@
+@use 'breakpoints' as *;
+
+@forward 'breakpoints';
+
 @mixin below($breakpoint) {
   @media (max-width: $breakpoint) {
     @content;
@@ -6,6 +10,20 @@
 
 @mixin above($breakpoint) {
   @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+/* Semantic pair for the desktop slide layout. Prefer these over raw pixel
+   values so the SCSS side cannot drift from the TS media query. */
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media (max-width: $bp-below-desktop) {
     @content;
   }
 }
