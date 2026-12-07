@@ -15,6 +15,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Lock the page while a modal (e.g. project description) is open. */
+html.ModalOpen {
+  overflow: hidden;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);

@@ -33,11 +33,20 @@
             [fallback]="project.thumbnail.fallback"
             [storagePath]="project.thumbnail.storagePath"
           />
+          <button
+            class="ProjectCardReadMore"
+            type="button"
+            [attr.aria-label]="'Read the full description of ' + project.title"
+            (click)="openProject(project)"
+          >
+            Read more
+            <app-icon name="arrow-up-right" [size]="12" />
+          </button>
         </div>
 
         <div class="ProjectCardBody">
           <h3 class="ProjectCardTitle">{{ project.title }}</h3>
-          <p class="ProjectCardDescription" [title]="project.description">
+          <p class="ProjectCardDescription">
             {{ project.description }}
           </p>
 
@@ -87,4 +96,75 @@
       </article>
     }
   </div>
+
+  <dialog
+    #projectDialog
+    class="ProjectDialog"
+    (close)="onDialogClose()"
+    (click)="onBackdropClick($event)"
+  >
+    @if (activeProject(); as project) {
+      <div class="ProjectDialogPanel">
+        <div class="ProjectDialogHeader">
+          <h3 class="ProjectDialogTitle">{{ project.title }}</h3>
+          <button
+            class="ProjectDialogClose"
+            type="button"
+            aria-label="Close"
+            (click)="closeProject()"
+          >
+            <app-icon name="close" [size]="16" />
+          </button>
+        </div>
+
+        <p class="ProjectDialogDescription">{{ project.description }}</p>
+
+        @if (project.details.length) {
+          <ul class="ProjectDialogDetails">
+            @for (detail of project.details; track detail) {
+              <li>{{ detail }}</li>
+            }
+          </ul>
+        }
+
+        @if (project.tags.length) {
+          <ul class="ProjectDialogTags" aria-label="Technologies used">
+            @for (tag of project.tags; track tag) {
+              <li class="Tag">{{ tag }}</li>
+            }
+          </ul>
+        }
+
+        @if (project.repoUrl || project.liveUrl || project.status) {
+          <div class="ProjectDialogFooter">
+            @if (project.repoUrl) {
+              <a
+                class="ProjectCardLink"
+                [href]="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-icon name="github" [size]="13" />
+                Repository
+              </a>
+            }
+            @if (project.liveUrl) {
+              <a
+                class="ProjectCardLink"
+                [href]="project.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-icon name="external" [size]="13" />
+                Live
+              </a>
+            }
+            @if (project.status) {
+              <span class="ProjectCardStatus">{{ project.status }}</span>
+            }
+          </div>
+        }
+      </div>
+    }
+  </dialog>
 </section>

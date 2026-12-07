@@ -66,6 +66,9 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  /** Longer, dialog-only context the card preview does not show: how it was
+   *  built, the interesting constraint, and where it landed. */
+  details: string[];
   tags: string[];
   thumbnail: ImageAsset;
   repoUrl?: string;

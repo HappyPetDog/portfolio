@@ -281,6 +281,11 @@ export const PROJECTS = {
       title: 'BantAI',
       description:
         'A computer-vision lookout that spots car crashes in CCTV footage, gauges how serious they are, and emails responders when it matters.',
+      details: [
+        'YOLO locates vehicles frame by frame, and a severity score decides whether an incident is worth escalating, so ordinary traffic never reaches the inbox.',
+        'Escalated incidents are emailed with a snapshot and severity reading, enough for a responder to judge the scene before opening the clip.',
+        'Prototyped and trained in Google Colab first, then moved into the Flask app for inference.',
+      ],
       tags: ['YOLO', 'Python', 'Google Colab'],
       repoUrl: 'https://github.com/HappyPetDog/bantai',
       thumbnail: {
@@ -294,6 +299,11 @@ export const PROJECTS = {
       title: 'Shoplifting Detection',
       description:
         'A pose-estimation pipeline that flags shoplifting in CCTV footage by reading each person’s movement, presented at the 25th Philippine Computing Science Congress.',
+      details: [
+        'Detects people with YOLO first, then runs ViTPose on each person so the model reads body keypoints instead of faces or products.',
+        'The keypoint sequences are what separate browsing from concealment: reach, pocket and body orientation matter more than a single suspicious object.',
+        'Written in Python, trained in Google Colab, and presented at the 25th Philippine Computing Science Congress in May 2025.',
+      ],
       tags: ['YOLO', 'ViTPose', 'Python', 'Google Colab'],
       status: 'Research project · May 2025',
       thumbnail: {
@@ -307,6 +317,11 @@ export const PROJECTS = {
       title: 'CourseMinder',
       description:
         'A student-friendly dashboard that turns course progress and pass/fail trends into clear visuals, so planning the next semester feels less like guesswork.',
+      details: [
+        'Built for two audiences at once: students get a curriculum overview, semester planning, grade entry and live GWA and standing, while faculty get course-demand and pass/fail analytics.',
+        'A UP Diliman CS 191/192 software engineering capstone built using Svelte for the frontend and Firebase for data.',
+        'The curriculum is modelled as structured course data (prerequisites, units and standing rules), so the planner computes what a student is eligible to take next semester.',
+      ],
       tags: ['Svelte', 'Tailwind CSS', 'Firebase'],
       repoUrl: 'https://github.com/violessi/courseminder',
       thumbnail: {
@@ -320,6 +335,11 @@ export const PROJECTS = {
       title: 'TeddyCare',
       description:
         'An IoT baby monitor for busy parents: cry detection, lullaby playback, and a heartbeat simulator, all wrapped in a React dashboard.',
+      details: [
+        'An Arduino device streams sensor readings to Firebase, and a React dashboard reads them back as a live baby monitor.',
+        'Three behaviours sit on the device: cry detection raises an alert, lullabies play on request, and a heartbeat simulator supplies the steady sound parents use for comfort.',
+        'Readings and playback commands move through Firebase as realtime events, so the Arduino loop and React dashboard stay in sync without a polling layer.',
+      ],
       tags: ['IoT', 'Arduino', 'Firebase', 'React'],
       repoUrl: 'https://github.com/ry4nd/bearwithme',
       thumbnail: {

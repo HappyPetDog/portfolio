@@ -1,4 +1,4 @@
-@use '../../../styles/mixins' as *;
+@use "../../../styles/mixins" as *;
 
 /* Mobile and tablet keep their natural content height. Desktop uses one
    viewport like the rest of the slides. */
@@ -72,15 +72,15 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-@include below(900px) {
+/* Tablet and phone: a 2x2 grid so the four projects stay in tidy rows. */
+@include below-desktop {
   .ProjectsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .ProjectCard {
-  backdrop-filter: blur(8px);
-  background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
   border-radius: 24px;
   box-shadow: var(--shadow-sm);
@@ -107,6 +107,176 @@
      wide-but-short screens. */
   max-height: min(34vh, 24rem);
   overflow: hidden;
+  position: relative;
+}
+
+/* Overlays the artwork so the full description can be opened without
+   growing the card (which is height-constrained by the section). */
+.ProjectCardReadMore {
+  align-items: center;
+  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: var(--radius-pill);
+  bottom: 0.55rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  gap: 0.28rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  padding: 0.3rem 0.6rem;
+  position: absolute;
+  right: 0.55rem;
+  text-transform: uppercase;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+  z-index: 2;
+}
+
+.ProjectCard:hover .ProjectCardReadMore,
+.ProjectCard:focus-within .ProjectCardReadMore,
+.ProjectCardReadMore:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.ProjectCardReadMore:hover {
+  background: var(--bg-elevated);
+}
+
+@include below-desktop {
+  /* Stacked cards grow naturally, so no "Read more" dialog is needed. */
+  .ProjectCardReadMore {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------- dialog */
+.ProjectDialog {
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  max-width: min(36rem, calc(100vw - 2rem));
+  padding: 0;
+  width: 100%;
+}
+
+.ProjectDialog::backdrop {
+  background: color-mix(in srgb, #171a16 58%, transparent);
+}
+
+/* Same settle-in motion as the navbar's mobile menu (`menu-in`), so overlays
+   feel consistent across the site. */
+.ProjectDialog[open]::backdrop {
+  animation: dialog-backdrop-in 0.22s var(--ease) both;
+}
+
+.ProjectDialogPanel {
+  animation: dialog-panel-in 0.22s var(--ease) both;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  max-height: min(80dvh, 40rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.ProjectDialogHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.ProjectDialogTitle {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.ProjectDialogClose {
+  align-items: center;
+  background: color-mix(in srgb, var(--purple) 14%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 2.1rem;
+  justify-content: center;
+  padding: 0;
+  width: 2.1rem;
+}
+
+.ProjectDialogClose:hover {
+  background: color-mix(in srgb, var(--purple) 26%, transparent);
+  color: var(--ink);
+}
+
+.ProjectDialogDescription {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-top: 0.85rem;
+}
+
+.ProjectDialogDetails {
+  color: var(--ink-soft);
+  display: grid;
+  font-size: 0.9rem;
+  gap: 0.5rem;
+  line-height: 1.6;
+  margin: 0.95rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.ProjectDialogDetails li {
+  list-style: disc;
+}
+
+.ProjectDialogDetails li::marker {
+  color: var(--purple-strong);
+}
+
+.ProjectDialogTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+
+.ProjectDialogFooter {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+}
+
+@keyframes dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .ProjectCardMedia app-asset-image {
@@ -186,7 +356,7 @@
   text-transform: uppercase;
 }
 
-@include above(901px) {
+@include desktop {
   .Projects {
     height: 100vh;
     height: 100dvh;
@@ -252,6 +422,16 @@
 
   .ProjectCardTitle {
     font-size: 0.86rem;
+  }
+}
+
+/* Touch/stacked layouts have natural height, so drop the clamp entirely and
+   let the full description show (no truncation, no dialog needed). */
+@include below-desktop {
+  .ProjectCardDescription {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
   }
 }
 
