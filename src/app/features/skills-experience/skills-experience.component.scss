@@ -1,4 +1,4 @@
-@use '../../../styles/mixins' as *;
+@use "../../../styles/mixins" as *;
 
 .SkillsHill {
   background: color-mix(in srgb, var(--sage) 48%, transparent);
@@ -50,15 +50,15 @@
   align-items: stretch;
   display: grid;
   gap: clamp(0.9rem, 1.8vw, 1.35rem);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Stacked by default; the side-by-side pair is a desktop-only layout. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .SkillCard {
   --text-xs: 12px;
   --text-md: 16px;
   --text-xl: 24px;
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
   border-radius: 24px;
   box-shadow: var(--shadow-sm);
@@ -128,7 +128,7 @@
   z-index: 1;
 }
 
-.SkillCardBody[data-can-scroll='true'] ~ .SkillCardFade {
+.SkillCardBody[data-can-scroll="true"] ~ .SkillCardFade {
   opacity: 1;
 }
 
@@ -156,7 +156,7 @@
   z-index: 2;
 }
 
-.SkillCardBody[data-can-scroll='true'] ~ .SkillCardHint {
+.SkillCardBody[data-can-scroll="true"] ~ .SkillCardHint {
   opacity: 1;
   transform: translate(-50%, 0);
 }
@@ -202,23 +202,23 @@
   transform: translateY(-2px);
 }
 
-.SkillTileIcon[data-tone='peri'] {
+.SkillTileIcon[data-tone="peri"] {
   background: color-mix(in srgb, var(--periwinkle) 78%, transparent);
 }
 
-.SkillTileIcon[data-tone='mint'] {
+.SkillTileIcon[data-tone="mint"] {
   background: color-mix(in srgb, var(--mint) 62%, transparent);
 }
 
-.SkillTileIcon[data-tone='sage'] {
+.SkillTileIcon[data-tone="sage"] {
   background: color-mix(in srgb, var(--lime) 78%, transparent);
 }
 
-.SkillTileIcon[data-tone='coral'] {
+.SkillTileIcon[data-tone="coral"] {
   background: color-mix(in srgb, var(--coral) 58%, transparent);
 }
 
-.SkillTileIcon[data-tone='gold'] {
+.SkillTileIcon[data-tone="gold"] {
   background: color-mix(in srgb, var(--gold) 62%, transparent);
 }
 
@@ -273,7 +273,7 @@
 .SkillCardBodyTimeline::before {
   background: color-mix(in srgb, var(--ink) 15%, transparent);
   bottom: 0.6rem;
-  content: '';
+  content: "";
   left: 0.4rem;
   position: absolute;
   top: 1.55rem;
@@ -320,7 +320,7 @@
   width: 3.4rem;
 }
 
-.ExpItemLogo[data-theme='dark'] {
+.ExpItemLogo[data-theme="dark"] {
   background: #10233f;
   border-color: transparent;
 }
@@ -417,7 +417,7 @@
 .ExpItemHighlights li::before {
   background: color-mix(in srgb, var(--purple) 70%, transparent);
   border-radius: 50%;
-  content: '';
+  content: "";
   height: 0.26rem;
   left: 0.08rem;
   position: absolute;
@@ -438,7 +438,7 @@
 
 /* Desktop only: fill the viewport section with two equal-height cards.
    Each card has a fixed header and its own scrollable body. */
-@include above(901px) {
+@include desktop {
   .Skills {
     padding-block: clamp(4rem, 9vh, 6rem) clamp(3rem, 7vh, 5rem);
   }
@@ -457,6 +457,7 @@
 
   .SkillsCards {
     flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     max-height: 20.5rem;
     min-height: 0;
@@ -486,6 +487,7 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0;
     scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent;
     scrollbar-gutter: stable;
@@ -493,10 +495,9 @@
   }
 
   .SkillCardBodyPages {
-    align-content: start;
-    display: grid;
-    grid-auto-rows: 100%;
-    scroll-snap-type: y mandatory;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-type: none;
   }
 
   .SkillCardBody:focus-visible {
@@ -527,12 +528,11 @@
 
   .SkillPage {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     justify-content: center;
-    min-height: 0;
+    min-height: 100%;
     padding: 0.85rem 1.45rem 1.4rem 1.6rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .SkillGrid {
@@ -541,14 +541,11 @@
     margin-top: 0;
   }
 
-  /* Each role is its own snap page, so the card can carry the longer
-     resume bullets without turning into a cramped list. */
   .SkillCardBodyTimeline {
-    align-content: start;
-    display: grid;
-    grid-auto-rows: 100%;
+    display: flex;
+    flex-direction: column;
     padding: 0;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: none;
   }
 
   .SkillCardBodyTimeline::before {
@@ -557,17 +554,16 @@
 
   .ExpItem {
     align-items: start;
+    flex: 0 0 auto;
     gap: 0.8rem;
-    min-height: 0;
+    min-height: 100%;
     padding: 0.4rem 1.45rem 0.45rem 2.15rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .ExpItem::before {
     background: color-mix(in srgb, var(--ink) 15%, transparent);
     bottom: 0.4rem;
-    content: '';
+    content: "";
     left: 1.05rem;
     position: absolute;
     top: 0.8rem;
@@ -598,9 +594,9 @@
     margin-top: 0.18rem;
   }
 
-  /* The experience card gets narrow below 1200px; dropping the secondary
-     location keeps the role on a single line. */
-  @media (max-width: 1200px) {
+  /* The experience card is narrow at the low end of desktop, so dropping the
+     secondary location keeps the role on a single line. */
+  @media (max-width: 1250px) {
     .ExpItemLocation {
       display: none;
     }
@@ -653,7 +649,6 @@
       height: 1.8rem;
       width: 3.4rem;
     }
-
 
     .ExpItemHighlights {
       line-height: 1.3;
@@ -768,43 +763,9 @@
       width: 3.2rem;
     }
 
-
     .ExpItemHighlights {
       line-height: 1.3;
       margin-top: 0.16rem;
-    }
-  }
-
-  @media (max-width: 1100px) {
-    .ExpItem {
-      gap: 0.5rem;
-      padding: 0.45rem 1.2rem 0.7rem 1.85rem;
-    }
-
-    .ExpItem::before {
-      bottom: 0.5rem;
-      left: 0.75rem;
-      top: 0.65rem;
-    }
-
-    .ExpItemMarker {
-      left: 0.75rem;
-      top: 0.65rem;
-    }
-
-    .ExpItem:last-child {
-      padding-bottom: 0.7rem;
-    }
-
-    .ExpItemLogo {
-      height: 1.55rem;
-      width: 2.9rem;
-    }
-
-
-    .ExpItemHighlights {
-      line-height: 1.28;
-      margin-top: 0.14rem;
     }
   }
 
@@ -818,18 +779,6 @@
     .ExpItemHighlights li:nth-child(n + 4) {
       display: none;
     }
-  }
-
-  @media (max-width: 1100px) {
-    .ExpItemHighlights li:nth-child(n + 3) {
-      display: none;
-    }
-  }
-}
-
-@include below(900px) {
-  .SkillsCards {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -861,6 +810,36 @@
 
   .SkillsResume {
     width: 100%;
+  }
+}
+
+/* On phones the company + role don't fit beside the dates, so the date
+   wrapped between them. Flatten the heading and order the pieces so the
+   role sits directly under the company, with the period after it. */
+@include below(480px) {
+  .ExpItemHeading {
+    display: contents;
+  }
+
+  .ExpItemCompany {
+    order: 1;
+  }
+
+  .ExpItemRole {
+    order: 2;
+  }
+
+  .ExpItemPeriod {
+    margin-left: 0;
+    order: 3;
+  }
+
+  .ExpItemSkills {
+    order: 4;
+  }
+
+  .ExpItemHighlights {
+    order: 5;
   }
 }
 
