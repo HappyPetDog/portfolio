@@ -85,8 +85,7 @@
 
 .SocialCard {
   align-items: center;
-  backdrop-filter: blur(12px);
-  background: var(--glass);
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   display: flex;

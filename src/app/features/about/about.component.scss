@@ -46,8 +46,7 @@
 
 .IdentityPill {
   align-items: center;
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
   border-radius: var(--radius-pill);
   color: var(--ink);

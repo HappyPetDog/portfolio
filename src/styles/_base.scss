@@ -189,8 +189,7 @@ ol {
 
 .Eyebrow {
   align-items: center;
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg-elevated) 58%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
   border-radius: var(--radius-pill);
   color: var(--ink-soft);
@@ -279,10 +278,9 @@ ol {
 }
 
 .BtnGhost {
-  --btn-bg: var(--glass);
+  --btn-bg: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
   --btn-fg: var(--ink);
   --btn-border: var(--line-strong);
-  backdrop-filter: blur(10px);
 }
 
 .BtnGhost:hover {
@@ -351,7 +349,6 @@ ol {
   transition:
     opacity 0.7s var(--ease) var(--reveal-delay, 0ms),
     transform 0.7s var(--ease) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .Reveal.IsVisible {

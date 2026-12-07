@@ -141,8 +141,7 @@
 
 .AvailabilityPill {
   align-items: center;
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg-elevated) 65%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
   border: 1px solid color-mix(in srgb, var(--lime) 65%, var(--line));
   border-radius: var(--radius-pill);
   color: var(--ink-soft);
